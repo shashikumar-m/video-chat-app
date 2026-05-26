@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LiveTalk - Video, Chat & Drive</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Google APIs for Drive -->
+  <script src="https://apis.google.com/js/api.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div id="login" class="login-screen">
+    <div class="login-card">
+      <h1>💬 LiveTalk</h1>
+      <p>Video calls + Chat + Notes + Google Drive</p>
+      <input id="nameInput" placeholder="Your name" maxlength="20"/>
+      <input id="roomInput" placeholder="Room ID (e.g., friends123)" maxlength="30"/>
+      <button id="joinBtn">Join Room</button>
+      <small>MongoDB saves chats & notes • WebRTC for video</small>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <!-- Sidebar like WhatsApp -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 id="roomTitle">Room</h2>
+        <span id="userCount">1 online</span>
+      </div>
+      <div class="participants" id="participants"></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="chat">Chat</button>
+        <button class="tab" data-tab="notes">Notes</button>
+        <button class="tab" data-tab="drive">Drive</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="video-area">
+        <div id="videoGrid" class="video-grid"></div>
+        <div class="controls">
+          <button id="muteBtn" title="Mute">🎤</button>
+          <button id="videoBtn" title="Video">📹</button>
+          <button id="screenBtn" title="Share Screen">🖥️</button>
+          <button id="leaveBtn" class="leave" title="Leave">📞</button>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <!-- Chat Tab -->
+        <div id="chatTab" class="tab-content active">
+          <div id="messages" class="messages"></div>
+          <div id="typing" class="typing"></div>
+          <div class="chat-input">
+            <button id="driveBtn" title="Attach from Google Drive">📎</button>
+            <input id="msgInput" placeholder="Type a message..." autocomplete="off"/>
+            <button id="sendBtn">Send</button>
+          </div>
+        </div>
+
+        <!-- Notes Tab -->
+        <div id="notesTab" class="tab-content">
+          <textarea id="sharedNote" placeholder="Shared notes for everyone in room..."></textarea>
+          <div class="note-status" id="noteStatus">Saved to MongoDB</div>
+        </div>
+
+        <!-- Drive Tab -->
+        <div id="driveTab" class="tab-content">
+          <div class="drive-setup">
+            <h3>Google Drive Integration</h3>
+            <p>Connect your Google Drive to share files directly in chat. Files stay in YOUR Drive, others get a view link.</p>
+            <button id="authDriveBtn">🔐 Connect Google Drive</button>
+            <div class="drive-info">
+              <p><strong>Setup required (1-time):</strong></p>
+              <ol>
+                <li>Go to <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></li>
+                <li>Create project → Enable "Google Drive API" & "Picker API"</li>
+                <li>Create OAuth Client ID (Web) + API Key</li>
+                <li>Add them in <code>app.js</code> (GOOGLE_CLIENT_ID, API_KEY)</li>
+              </ol>
+            </div>
+            <div id="driveStatus"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
